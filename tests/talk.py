@@ -22,7 +22,7 @@ else:
 turn = log.read_text(encoding="utf-8").count(f"\n**{person['name']}:**\n")
 GONE = "(the person has left the chat; stop here)"
 if "answers" in person and turn:
-    asked = re.findall(r"[^.!?\n]*[^.!\n]*\?", log.read_text(encoding="utf-8").rsplit("**Assistant:**", 1)[1])[-1:]
+    asked = re.findall(r"[^.!?\n]+\?", log.read_text(encoding="utf-8").rsplit("**Assistant:**", 1)[1])[-1:]
     used = log.with_suffix(".used.json")
     done = json.loads(used.read_text(encoding="utf-8")) if turn > 1 else []
     hit = next((i for i, (about, _) in enumerate(person["answers"]) if i not in done and asked and re.search(about, asked[0], re.I)), None)
