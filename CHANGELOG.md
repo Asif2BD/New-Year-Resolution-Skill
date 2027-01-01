@@ -2,7 +2,7 @@
 
 ## 1.3.0 (January 1, 2027)
 
-- One line starts the coach in any AI that can open a link. It's the first thing in the README, and the longer message to paste is further down, for an AI that can't.
+- One line starts the coach in any AI that can open a link. The line uses the short address https://proskills.md/new-year. It's the first thing in the README, and the longer message to paste is further down, for an AI that can't.
 - The one-page version says what to do with it when an AI opens it from a link, and works when only its first part arrives.
 - The coach says that it's an AI following the goal-setting method that M Asif Rahman built. It doesn't say that Asif built the AI, because that's Claude, ChatGPT or whatever you use.
 - With a debt and little money to spare, paying it down is the saving goal.

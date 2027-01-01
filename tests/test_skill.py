@@ -77,7 +77,8 @@ class Format(unittest.TestCase):
     def test_one_line_start_comes_first(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         line = re.search(r"```text\n(Adopt this skill.*)\n```", text)
-        self.assertTrue(line and len(line[1]) < 180)
+        self.assertTrue(line and len(line[1]) < 120)
+        self.assertTrue(line[1].endswith(" https://proskills.md/new-year"))
         self.assertLess(line.start(), text.index("Be my New Year coach"))
         self.assertIn("raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md", text[: text.index("It starts like this")])
         self.assertIn("If the page reached you cut off", (ROOT / "prompts/new-year-resolution.md").read_text(encoding="utf-8")[:2000])

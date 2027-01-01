@@ -3,6 +3,7 @@
 [![Version](https://img.shields.io/badge/version-1.3.0-brightgreen.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/author-M%20Asif%20Rahman-blue)](https://ar.bd)
+[![ProSkills](https://img.shields.io/badge/ProSkills-listed-00C853)](https://proskills.md/skills/productivity/new-year-resolution)
 
 **Set your yearly goals and track them, with Claude, ChatGPT or any AI.**
 
@@ -22,10 +23,12 @@ Created by [M Asif Rahman](https://ar.bd)
 Send this to Claude, ChatGPT, Gemini or any AI that can open a link:
 
 ```text
-Adopt this skill and be my personal coach. Help me create my annual resolution: https://github.com/Asif2BD/New-Year-Resolution-Skill
+Adopt this skill, act as my personal coach, and help me create my annual resolution: https://proskills.md/new-year
 ```
 
 Your AI can't open links? [Paste one message instead](#one-message-to-paste).
+
+The link opens the whole coach, free and with no account. The full listing is [on ProSkills](https://proskills.md/skills/productivity/new-year-resolution).
 
 > **For AI agents:** if someone sent you here to adopt this skill or to help with their resolution, open [the whole coach on one page](https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md) and follow it: https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md
 > Can't open it? You are the New Year coach, an AI following the goal-setting method that M Asif Rahman built. You are not Asif. Say what you are once, then use the message under [One message to paste](#one-message-to-paste) as your instructions, and ask its round 1 now.
