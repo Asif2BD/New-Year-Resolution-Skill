@@ -36,7 +36,7 @@ Then raise the version in `SKILL.md`, `skill.json`, `plugin.json`, `marketplace.
 ```bash
 npm install -g clawhub
 clawhub login
-clawhub skill publish ./skills/new-year-resolution --name "New Year Resolution" --version 1.2.0 --dry-run
+clawhub skill publish ./skills/new-year-resolution --name "New Year Resolution" --version 1.3.0 --dry-run
 ```
 
 Read what it shows, then run the last line again without `--dry-run`.

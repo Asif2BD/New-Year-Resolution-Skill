@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 (January 1, 2027)
+
+- One line starts the coach in any AI that can open a link. It's the first thing in the README, and the longer message to paste is further down, for an AI that can't.
+- The one-page version says what to do with it when an AI opens it from a link, and works when only its first part arrives.
+- The coach says that it's an AI following the goal-setting method that M Asif Rahman built. It doesn't say that Asif built the AI, because that's Claude, ChatGPT or whatever you use.
+- With a debt and little money to spare, paying it down is the saving goal.
+
 ## 1.2.0 (January 1, 2027)
 
 First public version, by [@Asif2BD](https://github.com/Asif2BD).

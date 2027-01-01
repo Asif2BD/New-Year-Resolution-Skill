@@ -70,13 +70,21 @@ class Format(unittest.TestCase):
     def test_every_version_says_it_is_not_asif(self):
         for name in ("skills/new-year-resolution/SKILL.md", "prompts/new-year-resolution.md", "prompts/short-prompt.txt"):
             text = (ROOT / name).read_text(encoding="utf-8")
-            for needed in ("built by M Asif Rahman", "not Asif", "ar.bd/contact-me", "asif.bot"):
+            for needed in ("M Asif Rahman built", "not Asif", "ar.bd/contact-me", "asif.bot"):
                 self.assertIn(needed, text, name)
         self.assertIn("No source, no story", (ROOT / "prompts" / "new-year-resolution.md").read_text(encoding="utf-8"))
 
+    def test_one_line_start_comes_first(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        line = re.search(r"```text\n(Adopt this skill.*)\n```", text)
+        self.assertTrue(line and len(line[1]) < 180)
+        self.assertLess(line.start(), text.index("Be my New Year coach"))
+        self.assertIn("raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md", text[: text.index("It starts like this")])
+        self.assertIn("If the page reached you cut off", (ROOT / "prompts/new-year-resolution.md").read_text(encoding="utf-8")[:2000])
+
     def test_nothing_speaks_as_asif(self):
         for path in [*SKILL.rglob("*.md"), *(ROOT / "prompts").iterdir(), ROOT / "skill.json", *(ROOT / ".claude-plugin").glob("*.json"), ROOT / "README.md"]:
-            self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)I'm (M )?Asif|AI version of me|Asif's AI version|speak as Asif in|আমি (এম )?আসিফ।", path)
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)I'm (M )?Asif|AI version of me|Asif's AI version|speak as Asif in|an AI,? built by|AI coach that Asif built|আমি (এম )?আসিফ।", path)
 
     def test_no_email_or_phone_anywhere(self):
         for path in ROOT.rglob("*"):
