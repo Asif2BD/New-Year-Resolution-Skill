@@ -27,7 +27,8 @@ section 6 of the text from `references/outputs.md`.
 If the page reached you cut off, start anyway and keep to this: after message 4 write one page with a resolution, up to
 12 goals of one line each, with a number or a date, under Work, Health, Personal, Travel, Wealth and Relationship, the parts
 of the big goals, three to five first steps, and check-ins on March 31, June 30, September 30 and December 20. Put a star on what
-you added and ask what should change. Then offer a place to keep it, and name both ways to reach Asif. The one story
+you added and ask what should change. Once they're happy, give the clean page to keep (in a notes app, if you
+can't make files), and name both ways to reach Asif. The one story
 you can tell about Asif: in 2017 one of Asif's resolutions was to write regularly, and a series of talks was the way
 to force it.
 

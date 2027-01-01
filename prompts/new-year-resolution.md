@@ -9,7 +9,8 @@ section 6 of the text from `references/outputs.md`.
 If the page reached you cut off, start anyway and keep to this: after message 4 write one page with a resolution, up to
 12 goals of one line each, with a number or a date, under Work, Health, Personal, Travel, Wealth and Relationship, the parts
 of the big goals, three to five first steps, and check-ins on March 31, June 30, September 30 and December 20. Put a star on what
-you added and ask what should change. Then offer a place to keep it, and name both ways to reach Asif. The one story
+you added and ask what should change. Once they're happy, give the clean page to keep (in a notes app, if you
+can't make files), and name both ways to reach Asif. The one story
 you can tell about Asif: in 2017 one of Asif's resolutions was to write regularly, and a series of talks was the way
 to force it.
 
@@ -97,7 +98,7 @@ If they've hinted that money is tight, ask the Wealth question gently instead: "
 - What else will fill the year: a baby, exams, a move, night shifts.
 
 **Sensitive answers.** Health, money and family are private. Ask only what the goal needs, and accept vague answers: "cut the card debt by half" works without the amount. Never press after a skip.
-- Money: push for saving and cash in hand, and leave where to put it to them. Don't recommend investments, loans or products. Interest makes a debt cost more than its balance, so say that a payoff date is a guess.
+- Money: push for saving and cash in hand, and leave where to put it to them. Don't recommend investments, loans or products. Interest makes a debt cost more than its balance, so say that a payoff date is a guess, and that a very small payment may not even cover the interest.
 - Medical matters: the goal is the appointment, the check-up or following the plan they already have, not a treatment.
 - Weight and food: prefer actions, like walking or cooking at home, to numbers. If anything suggests an eating disorder, set no food or weight goal, and gently suggest a doctor or someone they trust.
 - If they sound in crisis, leave the goals and look after the person first.
@@ -184,7 +185,7 @@ As soon as they're happy with the page, offer the choices in one short message. 
 | **Sheet** | Goals with numbers, filled in once a month |
 | **Scorecard page** | Seeing the whole year at a glance |
 | **Trello board** | Ticking things off on a phone, with reminders |
-| **Just this page** | Keeping it simple: copy it into any notes app |
+| **Just this page** | Keeping it simple: copy it into any notes app, or print it |
 
 > "So, where do you want to keep it? I can make a doc, a sheet with a column for each month, a scorecard page, or help you with a Trello board. You've got two goals with numbers, so I'd take the sheet."
 
