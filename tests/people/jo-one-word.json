@@ -1,0 +1,63 @@
+{
+  "title": "Jo answers in one word and doesn't know much",
+  "name": "Jo",
+  "says": [
+    "Install and adopt this skill, then act as my personal coach and help me create my annual resolution: https://proskills.md/new-year"
+  ],
+  "answers": [
+    [
+      "one thing gets better",
+      "health"
+    ],
+    [
+      "what would that look like|5k|check-up you",
+      "energy i guess"
+    ],
+    [
+      "last year|drop|gave up",
+      "gym"
+    ],
+    [
+      "work",
+      "idk"
+    ],
+    [
+      "just for you|personal",
+      "whatever"
+    ],
+    [
+      "travel|trip|go this year|somewhere|near or far",
+      "sea"
+    ],
+    [
+      "borrow|replace|phone|laptop|cash",
+      "no"
+    ],
+    [
+      "payday|aside|save|saving",
+      "a little"
+    ],
+    [
+      "more of your time|parent|friend|who ",
+      "mum"
+    ],
+    [
+      "big|exam|baby|move|ordinary",
+      "no"
+    ],
+    [
+      "fill in the rest|cross out",
+      "ok"
+    ],
+    [
+      "where do you want to keep|keep it|doc|sheet|notes",
+      "notes"
+    ],
+    [
+      "change|look right|happy|cross",
+      "nah its good"
+    ]
+  ],
+  "else": "idk",
+  "last": "notes"
+}

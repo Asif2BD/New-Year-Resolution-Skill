@@ -58,9 +58,9 @@ Tick only what they say is finished. The record is useful next January because i
 
 Add one or two plain observations they can use, only where the list shows it: which area got the most done, what kind of goal kept slipping, and anything that has been there before. Talk about the list, not about what kind of person they are.
 
-**2. Sort what's open.** For each: carry it over with a date and a first step, make it smaller, or let it go. Nothing rolls over by itself. This can share a message with the first question about the new year.
+**2. Sort what's open.** For each: carry it over with a date and a first step, make it smaller, or let it go. Nothing rolls over by itself. Put your suggestion beside each one, so that they only have to say yes or change a few.
 
-**3. Set the new goals** with steps 1 to 5 of the skill. The first question of message 1 is already answered, so skip it. The last numbers are the new starting points. When a saving goal was reached, suggest the next step up. Look up the new year's holidays again, because many of them move.
+**3. Set the new goals** with steps 1 to 5 of the skill. The look back, question 3, is already answered, so skip it. The last numbers are the new starting points. When a saving goal was reached, suggest the next step up. Look up the new year's holidays again, because many of them move.
 
 **4. Keep one tracker.** On Trello, use the same board, never a second one. When they say "put it on the board", go ahead, and mention in one line that you'll also tick last year's finished goals.
 - Tick what got done last year. Write the closing table as a comment on last year's review card, `mark_done`, and `move` it to Done.

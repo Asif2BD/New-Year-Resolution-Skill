@@ -36,36 +36,85 @@ def say(text):
 
 
 def check(goals):
-    """Problems that would give the person a wrong or half-empty file."""
+    """Problems that would stop the script or give the person a wrong or half-empty file."""
+    if not isinstance(goals, dict):
+        return ["the file must be one object with year, areas and so on, as in references/outputs.md"]
     problems = []
-    if not isinstance(goals.get("year"), int):
-        problems.append("year must be a number such as 2027")
-    areas = goals.get("areas", {})
-    if tuple(areas) != AREAS:
-        problems.append("areas must be these six, in this order: " + ", ".join(AREAS))
-    names = {x.get("name") for x in goals.get("lists", [])}
-    for area, rows in areas.items():
-        for row in map(item, rows):
-            if not row.get("goal"):
-                problems.append(f"a goal in {area} has no text")
-            if row.get("list") and row["list"] not in names:
-                problems.append(f"“{row.get('goal')}” points to the list “{row['list']}”, which isn't there")
-    for x in goals.get("lists", []):
-        if x.get("area") not in AREAS or not x.get("parts"):
-            problems.append(f"the list “{x.get('name')}” needs one of the six areas and at least one part")
-    for n in goals.get("numbers", []):
-        if not isinstance(n.get("target"), (int, float)) or not n.get("goal"):
-            problems.append(f"the number “{n.get('goal')}” needs a goal and a target that is a plain number")
-        if set(n.get("months", {})) - set(MONTHS):
-            problems.append(f"months of “{n.get('goal')}” must be named {', '.join(MONTHS)}")
-    dates = [("made_on", goals.get("made_on"))] + [("by", x.get("by")) for k in ("steps", "numbers") for x in goals.get(k, [])]
-    for key, value in dates + [("checkins", x) for x in goals.get("checkins", [])]:
+
+    def rows(holder, key, where, text=None):
+        """The rows of a list. With text, each row is words, or an object that has that key."""
+        value = holder.get(key)
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            problems.append(f"{where} must be a list")
+            return []
+        good = []
+        for i, row in enumerate(value, 1):
+            row = item(row) if text == "goal" else row
+            if not isinstance(row, dict):
+                problems.append(f"{where}, line {i}: {row!r} isn't in the right form")
+            elif text and not (isinstance(row.get(text), str) and row[text].strip()):
+                problems.append(f"{where}, line {i}: “{text}” is missing or empty")
+            else:
+                good.append(row)
+        return good
+
+    def day(value, where):
         try:
             if value:
                 date(value)
         except (TypeError, ValueError):
-            problems.append(f"{key}: {value!r} must be a date such as 2027-03-31")
+            problems.append(f"{where}: {value!r} must be a date such as 2027-03-31")
+
+    if not isinstance(goals.get("year"), int):
+        problems.append("year must be a number such as 2027")
+    if not isinstance(goals.get("resolution") or "", str):
+        problems.append("resolution must be text")
+    lists = rows(goals, "lists", "lists", "name")
+    names = [x["name"] for x in lists]
+    areas = goals.get("areas")
+    if not isinstance(areas, dict) or tuple(areas) != AREAS:
+        problems.append("areas must be these six, in this order: " + ", ".join(AREAS))
+    for area in areas if isinstance(areas, dict) else ():
+        if areas[area] is None:
+            problems.append(f"{area} must be a list, and an empty one is fine")
+        for row in rows(areas, area, area, "goal"):
+            if row.get("list") and row["list"] not in names:
+                problems.append(f"“{row['goal']}” points to the list “{row['list']}”, which isn't there")
+    for x in lists:
+        parts = rows(x, "parts", f"the list “{x['name']}”", "goal")
+        if x.get("area") not in AREAS or not (parts or x.get("parts")):
+            problems.append(f"the list “{x['name']}” needs one of the six areas and at least one part")
+    rows(goals, "trips", "trips", "goal")
+    for key in ("dates", "checkins"):
+        value = goals.get(key) or []
+        if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
+            problems.append(f"{key} must be a list of text")
+        elif key == "checkins":
+            for x in value:
+                day(x or "an empty line", key)
+    day(goals.get("made_on"), "made_on")
+    for x in rows(goals, "steps", "steps", "step"):
+        day(x.get("by"), f"the step “{x['step']}”")
+    for n in rows(goals, "numbers", "numbers", "goal"):
+        name, months = f"the number “{n['goal']}”", n.get("months") or {}
+        if not plain(n.get("target")):
+            problems.append(f"{name} needs a target that is a plain number")
+        if n.get("start") is not None and not plain(n["start"]):
+            problems.append(f"{name}: start must be a plain number, or left out")
+        if not isinstance(n.get("unit") or "", str):
+            problems.append(f"{name}: unit must be text")
+        if not isinstance(months, dict) or set(months) - set(MONTHS):
+            problems.append(f"{name}: months must be named {', '.join(MONTHS)}, as in {{\"Mar\": 500}}")
+        elif not all(v is None or plain(v) for v in months.values()):
+            problems.append(f"{name}: each month needs a plain number")
+        day(n.get("by"), name)
     return problems
+
+
+def plain(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def amount(value, unit):
@@ -100,9 +149,9 @@ def outline(goals):
                 yield ("done" if row.get("done") else "tick"), row["goal"]
     if goals.get("trips") or goals.get("dates"):
         yield "head", "Travel and dates to know"
-        for row in map(item, goals.get("trips", [])):
+        for row in map(item, (goals.get("trips") or [])):
             yield ("done" if row.get("done") else "tick"), row["goal"]
-        for x in goals.get("dates", []):
+        for x in (goals.get("dates") or []):
             yield "dot", x
     if goals.get("steps"):
         yield "head", "First steps"
@@ -161,7 +210,7 @@ def goal_rows(goals):
     for area in AREAS:
         for row in map(item, goals["areas"][area]):
             yield [area, row["goal"], "", "Done" if row.get("done") else "Not started", ""]
-        for x in goals.get("lists", []):
+        for x in (goals.get("lists") or []):
             if x["area"] == area:
                 for row in map(item, x["parts"]):
                     yield [area, row["goal"], x["name"], "Done" if row.get("done") else "Not started", ""]
@@ -171,9 +220,9 @@ TRAVEL = ("Kind", "What and when", "Booked?")
 
 
 def travel_rows(goals):
-    for row in map(item, goals.get("trips", [])):
+    for row in map(item, (goals.get("trips") or [])):
         yield ["Trip", row["goal"], "Yes" if row.get("done") else ""]
-    for x in goals.get("dates", []):
+    for x in (goals.get("dates") or []):
         yield ["Date to know", x, ""]
 
 
@@ -192,9 +241,9 @@ def make_csv(goals, out):
         return path
     return [write("goals", GOALS, goal_rows(goals)),
             write("monthly", MONTHLY[:17], [[n["goal"], n.get("unit", ""), n.get("start", ""), n["target"], n.get("by", "")]
-                                            + [n.get("months", {}).get(m, "") for m in MONTHS] for n in goals.get("numbers", [])]),
+                                            + [(n.get("months") or {}).get(m, "") for m in MONTHS] for n in (goals.get("numbers") or [])]),
             write("travel", TRAVEL, travel_rows(goals)),
-            write("check-ins", CHECKINS, [[x, "", "", ""] for x in goals.get("checkins", [])])]
+            write("check-ins", CHECKINS, [[x, "", "", ""] for x in (goals.get("checkins") or [])])]
 
 
 def make_sheet(goals, out, name=None, blank_rows=8):
@@ -215,6 +264,7 @@ def make_sheet(goals, out, name=None, blank_rows=8):
     def tab(title, head, rows, widths, note):
         sheet = book.create_sheet(title)
         sheet["A1"], sheet["A1"].font = note, Font(italic=True, color="666C75")
+        sheet["A1"].data_type = "s"  # a resolution that starts with = is text, not a formula
         sheet.append([])
         sheet.append(head)
         for cell in sheet[3]:
@@ -244,7 +294,7 @@ def make_sheet(goals, out, name=None, blank_rows=8):
         sheet.conditional_formatting.add(f"A4:A{end}", FormulaRule(formula=[f'$A4="{name_}"'], font=AnyFont(bold=True, color=color)))
     sheet.conditional_formatting.add(f"B4:B{end}", FormulaRule(formula=['$D4="Done"'], font=AnyFont(strike=True, color="8A9099")))
 
-    numbers = goals.get("numbers", [])
+    numbers = (goals.get("numbers") or [])
     sheet = tab("Monthly", MONTHLY, [], (34, 8, 11, 11, 12) + (9,) * 12 + (11, 10, 14),
                 "Once a month, type where each goal stands in total, not what was added. The last three columns fill themselves.")
     began = date(goals["made_on"]) if goals.get("made_on") else dt.date(goals["year"], 1, 1)
@@ -252,10 +302,12 @@ def make_sheet(goals, out, name=None, blank_rows=8):
         r = i + 4
         if i < len(numbers):
             n = numbers[i]
-            values = [n["goal"], n.get("unit", ""), n.get("start"), n["target"], date(n["by"]) if n.get("by") else dt.date(goals["year"], 12, 31)]
-            for c, value in enumerate(values + [n.get("months", {}).get(m) for m in MONTHS], 1):
+            values = [n["goal"], n.get("unit") or None, n.get("start"), n["target"], date(n["by"]) if n.get("by") else dt.date(goals["year"], 12, 31)]
+            for c, value in enumerate(values + [(n.get("months") or {}).get(m) for m in MONTHS], 1):
                 sheet.cell(r, c, value)
             sheet.cell(r, 1).data_type = "s"
+            if n.get("unit"):
+                sheet.cell(r, 2).data_type = "s"
         sheet.cell(r, 1).alignment = wrap
         sheet.cell(r, 5).number_format = "mmm d"
         for c in (3, 4, *range(6, 19)):
@@ -271,7 +323,7 @@ def make_sheet(goals, out, name=None, blank_rows=8):
 
     tab("Travel", TRAVEL, travel_rows(goals), (16, 64, 12), "Trips, with the day to book by, and dates to know.")
     sheet = tab("Check-ins", CHECKINS, [], (14, 40, 46, 40), "Four looks a year. Write a few words at each one.")
-    for x in goals.get("checkins", []):
+    for x in (goals.get("checkins") or []):
         sheet.append([date(x)])
         sheet.cell(sheet.max_row, 1).number_format = "mmm d"
         for c in range(1, 5):
@@ -304,7 +356,14 @@ def main():
     args = parser.parse_args()
     makers = {"doc": make_doc, "sheet": make_sheet, "scorecard": make_scorecard}
     wanted = [x.strip() for x in args.make.split(",") if x.strip()]
-    goals = json.loads(args.goals.read_text(encoding="utf-8"))
+    try:
+        goals = json.loads(args.goals.read_text(encoding="utf-8"))
+    except OSError as error:
+        print(f"Nothing was made. {args.goals} can't be opened: {error.strerror}", file=sys.stderr)
+        return 1
+    except ValueError as error:
+        print(f"Nothing was made. {args.goals} isn't valid JSON: {error}", file=sys.stderr)
+        return 1
     problems = [f"--make: there is no {x}" for x in wanted if x not in makers] + check(goals)
     if problems:
         print("Nothing was made. Fix these in the goals file first:\n- " + "\n- ".join(problems), file=sys.stderr)

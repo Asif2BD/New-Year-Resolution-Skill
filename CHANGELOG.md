@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (January 1, 2027)
+
+From the first person who tried it:
+
+- One small question at a time, about ten in all, each with answers to pick from. Before, the first message asked you to describe your year.
+- The coach does more of the work. It turns each answer into a goal right away, suggests the numbers and months itself, and "idk" is a fine answer.
+- The one line now asks to install and adopt the skill. The coach says honestly whether it's installed, because most chat apps can't install from a link, and starts either way. The one-page version says how to keep it in each app.
+- `make_files.py` names what's missing in a goals file instead of stopping with a Python error, and a resolution that starts with "=" stays text in the sheet.
+
 ## 1.3.0 (January 1, 2027)
 
 - One line starts the coach in any AI that can open a link. The line uses the short address https://proskills.md/new-year. It's the first thing in the README, and the longer message to paste is further down, for an AI that can't.

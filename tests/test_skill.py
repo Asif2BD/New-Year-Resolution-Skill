@@ -76,12 +76,22 @@ class Format(unittest.TestCase):
 
     def test_one_line_start_comes_first(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
-        line = re.search(r"```text\n(Adopt this skill.*)\n```", text)
-        self.assertTrue(line and len(line[1]) < 120)
+        line = re.search(r"```text\n(Install and adopt this skill.*)\n```", text)
+        self.assertTrue(line and len(line[1]) < 140)
         self.assertTrue(line[1].endswith(" https://proskills.md/new-year"))
         self.assertLess(line.start(), text.index("Be my New Year coach"))
         self.assertIn("raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md", text[: text.index("It starts like this")])
         self.assertIn("If the page reached you cut off", (ROOT / "prompts/new-year-resolution.md").read_text(encoding="utf-8")[:2000])
+
+    def test_one_small_question_at_a_time(self):
+        for path in [*SKILL.rglob("*.md"), *(ROOT / "prompts").iterdir(), ROOT / "README.md", ROOT / "skill.json"]:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)four short|[Mm]essage [1-4]\b|[Rr]ound [1-4]\b|three short (points|questions)|What went well last year", path)
+
+    def test_never_claims_to_be_installed(self):
+        page = (ROOT / "prompts" / "new-year-resolution.md").read_text(encoding="utf-8")
+        self.assertIn("I can't install myself from here", page[:2500])
+        self.assertIn("## Keeping the coach", page)
+        self.assertNotIn("Keeping the coach", (SKILL / "SKILL.md").read_text(encoding="utf-8"), "the installed skill doesn't need it")
 
     def test_nothing_speaks_as_asif(self):
         for path in [*SKILL.rglob("*.md"), *(ROOT / "prompts").iterdir(), ROOT / "skill.json", *(ROOT / ".claude-plugin").glob("*.json"), ROOT / "README.md"]:
@@ -119,6 +129,51 @@ class Files(unittest.TestCase):
         bad["checkins"][0] = "March 31"
         bad["lists"][0]["name"] = "Something else"
         self.assertEqual(len(make_files.check(bad)), 4)
+
+    def test_anything_missing_gets_a_plain_answer(self):
+        """Take out, empty or spoil every value in turn: check() names it, or the files still get made."""
+        def spots(value, path=()):
+            for key in (value if isinstance(value, dict) else range(len(value)) if isinstance(value, list) else ()):
+                yield path + (key,)
+                yield from spots(value[key], path + (key,))
+        for path in spots(JUNE):
+            for change in ("gone", None, "", 7, [], {}, [None]):
+                bad = copy.deepcopy(JUNE)
+                place = bad
+                for key in path[:-1]:
+                    place = place[key]
+                if change == "gone":
+                    del place[path[-1]]
+                else:
+                    place[path[-1]] = change
+                with self.subTest(path=path, change=change):
+                    if not make_files.check(bad):
+                        make_files.make_scorecard(bad, self.out)
+                        list(make_files.outline(bad))
+                        with mock.patch.dict(sys.modules, {"openpyxl": None}):
+                            make_files.make_sheet(bad, self.out)
+                        if OFFICE:
+                            make_files.make_sheet(bad, self.out)
+        for bad in (None, [], "goals", {}):
+            self.assertTrue(make_files.check(bad))
+
+    def test_missing_step_goal_and_months(self):
+        bad = copy.deepcopy(JUNE)
+        del bad["steps"][0]["step"], bad["numbers"][0]["goal"]
+        self.assertEqual(make_files.check(bad), ["steps, line 1: “step” is missing or empty", "numbers, line 1: “goal” is missing or empty"])
+        fine = copy.deepcopy(JUNE)
+        fine["numbers"][0]["months"] = None
+        self.assertEqual(make_files.check(fine), [])
+
+    @unittest.skipUnless(OFFICE, "needs openpyxl and python-docx")
+    def test_sheet_never_holds_a_formula_from_the_goals(self):
+        import openpyxl
+        bad = copy.deepcopy(JUNE)
+        bad["resolution"] = bad["areas"]["Health"][0] = bad["numbers"][0]["goal"] = bad["numbers"][0]["unit"] = bad["trips"][0] = "=1+1"
+        book = openpyxl.load_workbook(make_files.make_sheet(bad, self.out))
+        found = [c for sheet in book for row in sheet.iter_rows() for c in row if c.value == "=1+1"]
+        self.assertEqual(len(found), 5)
+        self.assertEqual({c.data_type for c in found}, {"s"})
 
     def test_markdown_and_csv_without_office_tools(self):
         with mock.patch.dict(sys.modules, {"docx": None, "openpyxl": None}):

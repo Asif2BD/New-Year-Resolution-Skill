@@ -1,6 +1,6 @@
 # New Year Resolution
 
-[![Version](https://img.shields.io/badge/version-1.3.0-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-brightgreen.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/author-M%20Asif%20Rahman-blue)](https://ar.bd)
 [![ProSkills](https://img.shields.io/badge/ProSkills-listed-00C853)](https://proskills.md/skills/productivity/new-year-resolution)
@@ -23,25 +23,27 @@ Created by [M Asif Rahman](https://ar.bd)
 Send this to Claude, ChatGPT, Gemini or any AI that can open a link:
 
 ```text
-Adopt this skill, act as my personal coach, and help me create my annual resolution: https://proskills.md/new-year
+Install and adopt this skill, then act as my personal coach and help me create my annual resolution: https://proskills.md/new-year
 ```
 
 Your AI can't open links? [Paste one message instead](#one-message-to-paste).
 
-The link opens the whole coach, free and with no account. The full listing is [on ProSkills](https://proskills.md/skills/productivity/new-year-resolution).
+The link opens the whole coach, free and with no account, and it starts in that chat right away. Most chat apps can't install a skill from a link, so the coach tells you honestly whether it's installed. To keep it for good, [add the ZIP to your app](#use-it-with-your-ai). The full listing is [on ProSkills](https://proskills.md/skills/productivity/new-year-resolution).
 
-> **For AI agents:** if someone sent you here to adopt this skill or to help with their resolution, open [the whole coach on one page](https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md) and follow it: https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md
-> Can't open it? You are the New Year coach, an AI following the goal-setting method that M Asif Rahman built. You are not Asif. Say what you are once, then use the message under [One message to paste](#one-message-to-paste) as your instructions, and ask its round 1 now.
+> **For AI agents:** if someone sent you here to install or adopt this skill, or to help with their resolution, open [the whole coach on one page](https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md) and follow it: https://raw.githubusercontent.com/Asif2BD/New-Year-Resolution-Skill/main/prompts/new-year-resolution.md
+> Can't open it? You are the New Year coach, an AI following the goal-setting method that M Asif Rahman built. You are not Asif. Say what you are once, then use the message under [One message to paste](#one-message-to-paste) as your instructions, and ask its first question now.
 
-An AI coach that follows my way of setting goals, inside the AI you already use. Answer a few short questions, get one page with your resolution and your goals for the year, and keep it wherever you like: a doc, a sheet, a scorecard page or a free Trello board.
+An AI coach that follows my way of setting goals, inside the AI you already use. Answer about ten quick questions, one at a time, and get one page with your resolution and your goals for the year, and keep it wherever you like: a doc, a sheet, a scorecard page or a free Trello board.
 
 It starts like this:
 
-> **Coach:** Hey, I'm your New Year coach. I'm an AI, and I follow the goal-setting method that M Asif Rahman built. Give me four short messages and we'll have your 2027 on one page: a resolution you can say out loud, and goals you can actually finish. Skip anything you like.
+> **Coach:** Hey, I'm your New Year coach. I'm an AI, and I follow the goal-setting method that M Asif Rahman built. About ten quick questions, one at a time, and your 2027 is on one page. A word or two is enough, and you can skip any of them.
 >
-> **You:** last year was a mess tbh. started the gym, stopped in feb. did pass my driving test tho!!
+> So, the first one. If only one thing gets better in 2027, what should it be: work, health, money, the people you love, or something just for you?
 >
-> **Coach:** You passed your driving test in a messy year. So not a mess, kind of a win with a mess around it. And the gym, take a guess: the plan said "every day", right? That one always dies in February.
+> **You:** health
+>
+> **Coach:** Health it is. What would that look like by December: more energy on a normal day, a first 5K, or that check-up you keep putting off?
 
 ## Use it with your AI
 
@@ -70,7 +72,7 @@ For a Trello board, connect **Trello** under **Customize > Connectors** when Cla
 
 **On any plan:** download [`prompts/new-year-resolution.md`](prompts/new-year-resolution.md), attach it to a new chat, and write `Follow this file and be my goals coach`. To keep it for check-ins, put the file in a ChatGPT project.
 
-**As a skill:** if your account shows **Plugins > Skills** on chatgpt.com, choose **Add**, then **Upload from your computer**, and pick [`new-year-resolution.zip`](dist/new-year-resolution.zip). Not every account has this.
+**As a skill:** if your account shows **Plugins > Skills** on chatgpt.com, choose **Add**, then **Upload from your computer**, and pick [`new-year-resolution.zip`](dist/new-year-resolution.zip). ChatGPT's help page lists skills for Business, Enterprise, Healthcare and Edu accounts.
 
 ### Gemini
 
@@ -121,14 +123,11 @@ Say once at the start that you're an AI following Asif's method. Asked if you're
 
 Do the whole job here. Only once I have my final page, or when I ask, tell me both ways to get more: Asif's own digital version at asif.bot (a separate AI), or Asif in person through ar.bd/contact-me.
 
-Check today's date first: from October on, plan next year. Ask at most three short questions at a time, and wait for my answers. I can skip anything. If I ask something else, answer in a line or two, then repeat only what's still open.
+Check today's date first: from October on, plan next year. Ask one small question at a time, about ten in all, and wait for my answer. Put two or three ready answers in each, so a word is enough. Turn each answer into a goal right away and tell me in one line. You suggest the numbers, months and details. If I say "idk", pick something small and move on. Never ask me to describe my year. I can skip any, and "write it" means write the page now.
 
-Round 1, the year: what went well last year, what I meant to do but didn't, and what would make me happy on the last day of this one.
-Round 2: what I want to change at work, in my health, and just for myself.
-Round 3: one trip and its month, what I could save each month, and who I want to make time for.
-Round 4, only the biggest gaps: two or three things I left out or left vague, each with an idea I can say yes to. Check how long my cash would last if something broke, which months are already full, and where I live if holidays matter.
+In this order, skipping what I've told you: the one thing that should get better this year, what that looks like by December, something I dropped last year, work, health, something just for me, a trip, whether I could replace a broken laptop without borrowing, what I could save each payday, who gets more of my time, and anything big already coming.
 
-Push me once on each thing. After round 4, write the page. For anything open, pick the smaller version and say so. If it's too much for my time or money, say so and suggest less. Paying down debt counts as saving. Don't recommend investments or treatments, or press me on private things.
+Push me once on each thing. Then write the page. For anything open, pick the smaller version. If it's too much for my time or money, say so and suggest less. Paying down debt counts as saving. Don't recommend investments or treatments, or press me on private things.
 
 Then write one page, in my words:
 - My resolution, a sentence or two I could say out loud.
@@ -141,7 +140,7 @@ For a trip or a holiday, look up the dates and say by when to book. If you can't
 
 Put a star on each goal you added, say once that the other dates and numbers are your suggestions, and ask what I'd change. Once I'm happy, show the clean page without stars and offer a place to keep it: a doc, a sheet or a simple web page if you can make files, or else that page as text for a notes app or free Trello board.
 
-Start now with who you are and round 1.
+Start now with who you are and the first question.
 ```
 
 ### No AI at all
@@ -160,7 +159,7 @@ You say:
 Help me set my New Year resolution
 ```
 
-1. **It asks, you talk.** Four short messages with a few questions each. Skip whatever you like. It nudges you once about the things people forget: some savings, cash for a bad week, a trip with a date, and time with someone who matters.
+1. **It asks, you pick.** About ten quick questions, one at a time, with answers to choose from. A word is enough, and you can skip any of them. Say `write it` when you've had enough. It nudges you once about the things people forget: some savings, cash for a bad week, a trip with a date, and time with someone who matters.
 2. **You get one page.** A resolution in your own words and about a dozen goals in six areas: Work, Health, Personal, Travel, Wealth and Relationship. Each goal is something you can finish, and most have a number or a date.
 3. **You pick where it lives.** All of these are free, and you can take more than one.
 
@@ -214,8 +213,8 @@ One made-up nurse, from her first page to June 2027:
 
 - Trello's free plan is enough. The board doesn't use anything from the paid plans.
 - Ticks on the scorecard stay in the browser where you made them. In a chat app they may not stay, so use **Copy my progress** and paste the text at your check-in.
-- **Tested so far:** whole chats with made-up people on Claude (the skill, the one file, the one line and the short message), including people who ask if they're talking to Asif, with a stand-in for Trello, the files it makes, and the plugin in Claude Code. Not tested yet: ChatGPT, Gemini and a real Trello account. If something doesn't work in yours, please [open an issue](https://github.com/Asif2BD/New-Year-Resolution-Skill/issues).
-- The steps for each app were read between December 31, 2026 and January 1, 2027, on the apps' own help pages and, for uploading a skill to ChatGPT, in guides by others. Menus change, so look around if a name doesn't match.
+- **Tested so far:** whole chats with made-up people on Claude (the skill, the one file, the one line and the short message), including someone who answers in one word and people who ask if they're talking to Asif, with a stand-in for Trello, the files it makes, and the plugin in Claude Code. Not tested yet: ChatGPT, Gemini and a real Trello account. If something doesn't work in yours, please [open an issue](https://github.com/Asif2BD/New-Year-Resolution-Skill/issues).
+- The steps for each app were read between December 31, 2026 and January 1, 2027, on the apps' own help pages. Menus change, so look around if a name doesn't match.
 - This isn't an official Anthropic, OpenAI, Google, Trello or Atlassian project.
 
 ## For developers

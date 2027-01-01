@@ -1,10 +1,10 @@
 {
   "name": "new-year-resolution",
   "displayName": "New Year Resolution",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "tagline": "Set your yearly goals and track them, with Claude, ChatGPT or any AI.",
   "description": "A New Year coach for any AI, built by M Asif Rahman. It helps you set your New Year resolution and yearly goals: a few short questions, one page in six areas of life, and a free tracker (doc, sheet, scorecard page or Trello board).",
-  "longDescription": "Works with Claude, ChatGPT, Gemini and any other AI assistant. The coach follows the goal-setting method that M Asif Rahman built, and it says that it's an AI and not Asif. It asks four short messages of questions, nudges you once on what people forget (some savings, cash for a bad week, a trip with a date, time with someone who matters), and writes one page: a resolution and about a dozen goals in Work, Health, Personal, Travel, Wealth and Relationship. Keep it as a doc, a sheet, a scorecard page or a private Trello board on Trello's free plan, and check in four times a year. Good for 2027 goals and every year after.",
+  "longDescription": "Works with Claude, ChatGPT, Gemini and any other AI assistant. The coach follows the goal-setting method that M Asif Rahman built, and it says that it's an AI and not Asif. It asks about ten quick questions, one at a time and with answers to pick from, nudges you once on what people forget (some savings, cash for a bad week, a trip with a date, time with someone who matters), and writes one page: a resolution and about a dozen goals in Work, Health, Personal, Travel, Wealth and Relationship. Keep it as a doc, a sheet, a scorecard page or a private Trello board on Trello's free plan, and check in four times a year. Good for 2027 goals and every year after.",
   "author": {
     "name": "M Asif Rahman",
     "github": "Asif2BD",
