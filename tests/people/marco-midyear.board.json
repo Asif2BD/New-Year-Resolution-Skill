@@ -1,0 +1,298 @@
+{
+"next": 36,
+"timezone": "Europe/Rome",
+"fail_once": null,
+"calls": [],
+"workspaces": [
+{
+"id": "ari:cloud:trello::workspace/000000000000000000000002",
+"name": "Trello Workspace"
+}
+],
+"boards": [
+{
+"id": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "My Goals",
+"desc": "One card a year, six areas, four check-ins.",
+"closed": false,
+"visibility": "PRIVATE",
+"workspace": "ari:cloud:trello::workspace/000000000000000000000002",
+"url": "https://trello.example/b/000003"
+}
+],
+"labels": [
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000007",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Health",
+"color": "green"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000008",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Wealth",
+"color": "yellow"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000009",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Travel",
+"color": "orange"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000a",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Relationship",
+"color": "red"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000b",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Personal",
+"color": "purple"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000c",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Work",
+"color": "blue"
+}
+],
+"lists": [
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000004",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Next Steps",
+"position": 2,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000005",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Doing",
+"position": 3,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000006",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Done",
+"position": 4,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/00000000000000000000000d",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Yearly Goals",
+"position": 1,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Check-ins",
+"position": 5,
+"closed": false
+}
+],
+"cards": [
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000d",
+"name": "Yearly Goals 2027",
+"desc": "This is the year I build something of my own.",
+"due": null,
+"dueReminder": null,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 0.0,
+"url": "https://trello.example/c/00000f"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000001e",
+"list": "ari:cloud:trello::list/workspace/w1/000000000000000000000004",
+"name": "Book the physio",
+"desc": "",
+"due": null,
+"dueReminder": null,
+"complete": false,
+"closed": false,
+"labels": [
+"ari:cloud:trello::label/workspace/w1/000000000000000000000007"
+],
+"position": 16384,
+"url": "https://trello.example/c/00001e"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000001f",
+"list": "ari:cloud:trello::list/workspace/w1/000000000000000000000004",
+"name": "Compare flights to Tokyo",
+"desc": "",
+"due": null,
+"dueReminder": null,
+"complete": false,
+"closed": false,
+"labels": [
+"ari:cloud:trello::label/workspace/w1/000000000000000000000009"
+],
+"position": 32768,
+"url": "https://trello.example/c/00001f"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/000000000000000000000020",
+"list": "ari:cloud:trello::list/workspace/w1/000000000000000000000006",
+"name": "Q1 check-in 2027",
+"desc": "",
+"due": "2027-03-31T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": true,
+"closed": false,
+"labels": [],
+"position": 16384,
+"url": "https://trello.example/c/000020"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/000000000000000000000022",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"name": "Q2 check-in 2027",
+"desc": "",
+"due": "2027-06-30T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 16384,
+"url": "https://trello.example/c/000022"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/000000000000000000000023",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"name": "Q3 check-in 2027",
+"desc": "",
+"due": "2027-09-30T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 32768,
+"url": "https://trello.example/c/000023"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/000000000000000000000024",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"name": "Year review 2027",
+"desc": "",
+"due": "2027-12-20T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 49152,
+"url": "https://trello.example/c/000024"
+}
+],
+"checklists": [
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000010",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Work",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000013",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Health",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000016",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Personal",
+"position": 3
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000018",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Travel",
+"position": 4
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001a",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Wealth",
+"position": 5
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001c",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Relationship",
+"position": 6
+}
+],
+"items": [
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000011",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000010",
+"name": "Pass the project certificate by May 31",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000012",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000010",
+"name": "10 freelance clients by December 31 (3 today)",
+"state": "INCOMPLETE",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000014",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000013",
+"name": "Gym 5 times a week, on average",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000015",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000013",
+"name": "See a physio about the knee by March 31",
+"state": "INCOMPLETE",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000017",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000016",
+"name": "Read one book a month with the book club",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000019",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000018",
+"name": "Japan in October, booked by April 30",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/00000000000000000000001b",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001a",
+"name": "Save 5,000 by December 31 (1,000 today)",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/00000000000000000000001d",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001c",
+"name": "Call Dad every Sunday",
+"state": "INCOMPLETE",
+"position": 1
+}
+],
+"comments": [
+{
+"id": "ari:cloud:trello::action/000000000000000000000021",
+"card": "ari:cloud:trello::card/workspace/w1/000000000000000000000020",
+"text": "Clients 3 to 4. Savings 1,000 to 1,900. Gym 9 of 13 weeks."
+}
+]
+}

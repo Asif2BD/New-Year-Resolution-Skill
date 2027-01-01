@@ -1,0 +1,73 @@
+{
+  "name": "new-year-resolution",
+  "displayName": "New Year Resolution",
+  "version": "1.2.0",
+  "tagline": "Set your yearly goals and track them, with Claude, ChatGPT or any AI.",
+  "description": "An AI coach, built by M Asif Rahman, that helps you set your New Year resolution and yearly goals: a few short questions, one page in six areas of life, and a free tracker (doc, sheet, scorecard page or Trello board).",
+  "longDescription": "Works with Claude, ChatGPT, Gemini and any other AI assistant. The coach is an AI, built by M Asif Rahman, that follows Asif's way of setting goals, and it says so. It asks four short messages of questions, nudges you once on what people forget (some savings, cash for a bad week, a trip with a date, time with someone who matters), and writes one page: a resolution and about a dozen goals in Work, Health, Personal, Travel, Wealth and Relationship. Keep it as a doc, a sheet, a scorecard page or a private Trello board on Trello's free plan, and check in four times a year. Good for 2027 goals and every year after.",
+  "author": {
+    "name": "M Asif Rahman",
+    "github": "Asif2BD",
+    "url": "https://ar.bd"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Asif2BD/New-Year-Resolution-Skill",
+  "repository": "https://github.com/Asif2BD/New-Year-Resolution-Skill",
+  "category": "Productivity",
+  "tags": [
+    "new-year-resolution",
+    "new-year-goals",
+    "yearly-goals",
+    "annual-goals",
+    "goal-setting",
+    "goals-coach",
+    "goal-tracker",
+    "trello",
+    "planner",
+    "productivity",
+    "2027-goals",
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "platforms": [
+    "claude-ai",
+    "claude-code",
+    "chatgpt",
+    "codex",
+    "gemini",
+    "cursor",
+    "openclaw",
+    "any"
+  ],
+  "entrypoint": "skills/new-year-resolution/SKILL.md",
+  "files": {
+    "main": "skills/new-year-resolution/SKILL.md",
+    "prompts": "prompts/",
+    "packages": "dist/",
+    "examples": "examples/",
+    "tests": "tests/",
+    "docs": "docs/"
+  },
+  "security": {
+    "no_network_calls_in_script": true,
+    "asks_before_writing_to_any_account": true,
+    "never_asks_for_passwords": true,
+    "no_private_details_of_the_author": true,
+    "says_it_is_an_ai_and_not_the_author": true
+  },
+  "install": {
+    "skills_sh": "npx skills add Asif2BD/New-Year-Resolution-Skill",
+    "claude_code_plugin": "/plugin marketplace add Asif2BD/New-Year-Resolution-Skill",
+    "claude_code_manual": "mkdir -p ~/.claude/skills && cp -r skills/new-year-resolution ~/.claude/skills/",
+    "codex": "mkdir -p ~/.agents/skills && cp -r skills/new-year-resolution ~/.agents/skills/",
+    "cursor": "mkdir -p ~/.cursor/skills && cp -r skills/new-year-resolution ~/.cursor/skills/",
+    "openclaw": "mkdir -p ~/.openclaw/skills && cp -r skills/new-year-resolution ~/.openclaw/skills/",
+    "any_ai": "Paste prompts/short-prompt.txt, or attach prompts/new-year-resolution.md"
+  },
+  "links": {
+    "website": "https://ar.bd",
+    "contact": "https://ar.bd/contact-me/",
+    "digital_self": "https://asif.bot"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "year": 2027,
+  "made_on": "2027-01-03",
+  "resolution": "This is the year I move to the children's ward and stop running on empty: a real holiday, my running shoes back on, and regular time with Mum.",
+  "areas": {
+    "Work": [{"goal": "Start a job in a children's ward by December 31", "list": "Children's ward job"}],
+    "Health": ["Run a 10K by September 30"],
+    "Personal": ["Finish my niece's quilt by December 25", "Hold a 10-minute chat in Spanish by December 31"],
+    "Travel": ["Two trips: Portugal with my sister, and the family wedding"],
+    "Wealth": ["Put away 200 every payday, 2,400 by December 31", "Have 2 months of costs in reach by December 31"],
+    "Relationship": ["A day with Mum twice a month"]
+  },
+  "lists": [{"name": "Children's ward job", "area": "Work", "parts": ["Get 2 references by April 30", "Finish the 12-week course by May 31", "Apply by July 31", "Interview by September 30"]}],
+  "trips": ["Leicester, the family wedding, August 14", "Portugal with my sister, September (book by April 30)"],
+  "dates": ["Diwali, Friday October 29", "Christmas, with bank holidays on December 27 and 28"],
+  "steps": [
+    {"step": "Go for one easy 20-minute run", "by": "2027-01-10", "area": "Health"},
+    {"step": "Set up the 200 standing order", "by": "2027-01-10", "area": "Wealth"},
+    {"step": "Check the course start date and book a place", "by": "2027-01-17", "area": "Work"},
+    {"step": "Ask my sister about September", "by": "2027-01-24", "area": "Travel"}
+  ],
+  "numbers": [
+    {"goal": "Put away this year", "area": "Wealth", "unit": "£", "start": 0, "target": 2400, "by": "2027-12-31"},
+    {"goal": "Cash in reach", "area": "Wealth", "unit": "weeks", "start": 2, "target": 8, "by": "2027-12-31"}
+  ],
+  "checkins": ["2027-03-31", "2027-06-30", "2027-09-30", "2027-12-20"]
+}

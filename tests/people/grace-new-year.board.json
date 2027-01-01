@@ -1,0 +1,250 @@
+{
+"next": 32,
+"timezone": "Europe/London",
+"fail_once": null,
+"calls": [],
+"workspaces": [
+{
+"id": "ari:cloud:trello::workspace/000000000000000000000002",
+"name": "Trello Workspace"
+}
+],
+"boards": [
+{
+"id": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "My Goals",
+"desc": "One card a year, six areas, four check-ins.",
+"closed": false,
+"visibility": "PRIVATE",
+"workspace": "ari:cloud:trello::workspace/000000000000000000000002",
+"url": "https://trello.example/b/000003"
+}
+],
+"labels": [
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000007",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Health",
+"color": "green"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000008",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Wealth",
+"color": "yellow"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/000000000000000000000009",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Travel",
+"color": "orange"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000a",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Relationship",
+"color": "red"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000b",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Personal",
+"color": "purple"
+},
+{
+"id": "ari:cloud:trello::label/workspace/w1/00000000000000000000000c",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Work",
+"color": "blue"
+}
+],
+"lists": [
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000004",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Next Steps",
+"position": 2,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000005",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Doing",
+"position": 3,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/000000000000000000000006",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Done",
+"position": 4,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/00000000000000000000000d",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Yearly Goals",
+"position": 1,
+"closed": false
+},
+{
+"id": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"board": "ari:cloud:trello::board/workspace/w1/000000000000000000000003",
+"name": "Check-ins",
+"position": 5,
+"closed": false
+}
+],
+"cards": [
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000d",
+"name": "Yearly Goals 2026",
+"desc": "Finish what I start.",
+"due": null,
+"dueReminder": null,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 0.0,
+"url": "https://trello.example/c/00000f"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000001d",
+"list": "ari:cloud:trello::list/workspace/w1/000000000000000000000004",
+"name": "Find a piano teacher",
+"desc": "",
+"due": null,
+"dueReminder": null,
+"complete": false,
+"closed": false,
+"labels": [
+"ari:cloud:trello::label/workspace/w1/00000000000000000000000b"
+],
+"position": 16384,
+"url": "https://trello.example/c/00001d"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/00000000000000000000001e",
+"list": "ari:cloud:trello::list/workspace/w1/000000000000000000000006",
+"name": "Q1 check-in 2026",
+"desc": "",
+"due": "2026-03-31T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": true,
+"closed": false,
+"labels": [],
+"position": 16384,
+"url": "https://trello.example/c/00001e"
+},
+{
+"id": "ari:cloud:trello::card/workspace/w1/000000000000000000000020",
+"list": "ari:cloud:trello::list/workspace/w1/00000000000000000000000e",
+"name": "Year review 2026",
+"desc": "",
+"due": "2026-12-20T08:00:00.000Z",
+"dueReminder": 1440,
+"complete": false,
+"closed": false,
+"labels": [],
+"position": 16384,
+"url": "https://trello.example/c/000020"
+}
+],
+"checklists": [
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000010",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Work",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000012",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Health",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000015",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Personal",
+"position": 3
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000018",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Travel",
+"position": 4
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001a",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Wealth",
+"position": 5
+},
+{
+"id": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001c",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000000f",
+"name": "Relationship",
+"position": 6
+}
+],
+"items": [
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000011",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000010",
+"name": "Lead one project from start to finish",
+"state": "COMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000013",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000012",
+"name": "Run a marathon (on the list since 2024)",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000014",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000012",
+"name": "Dentist check-up by March 31",
+"state": "COMPLETE",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000016",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000015",
+"name": "Finish the novel draft by December 31",
+"state": "INCOMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000017",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000015",
+"name": "Learn piano",
+"state": "INCOMPLETE",
+"position": 2
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/000000000000000000000019",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/000000000000000000000018",
+"name": "A week in Wales in June",
+"state": "COMPLETE",
+"position": 1
+},
+{
+"id": "ari:cloud:trello::check-item/workspace/w1/00000000000000000000001b",
+"checklist": "ari:cloud:trello::checklist/workspace/w1/00000000000000000000001a",
+"name": "Three months of costs in cash by December 31",
+"state": "INCOMPLETE",
+"position": 1
+}
+],
+"comments": [
+{
+"id": "ari:cloud:trello::action/00000000000000000000001f",
+"card": "ari:cloud:trello::card/workspace/w1/00000000000000000000001e",
+"text": "Novel at 20,000 words. Cash at one month."
+}
+]
+}

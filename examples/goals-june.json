@@ -1,0 +1,114 @@
+{
+  "year": 2027,
+  "made_on": "2027-01-03",
+  "resolution": "This is the year I move to the children's ward and stop running on empty: a real holiday, my running shoes back on, and regular time with Mum.",
+  "areas": {
+    "Work": [
+      {
+        "goal": "Start a job in a children's ward by December 31",
+        "list": "Children's ward job"
+      }
+    ],
+    "Health": [
+      {
+        "goal": "Book the check-up I put off",
+        "done": true
+      },
+      "Run a 10K by September 30"
+    ],
+    "Personal": [
+      "Finish my niece's quilt by December 25",
+      {
+        "goal": "Hold a 10-minute chat in Spanish by December 31",
+        "done": true
+      }
+    ],
+    "Travel": [
+      "Portugal with my sister in September",
+      "Family wedding in Leicester"
+    ],
+    "Wealth": [
+      "Put away 200 every payday, 2,400 by December 31",
+      "Have 2 months of costs in reach by December 31"
+    ],
+    "Relationship": [
+      {
+        "goal": "Set a fixed Sunday with Mum",
+        "done": true
+      },
+      "A day with Mum twice a month"
+    ]
+  },
+  "lists": [
+    {
+      "name": "Children's ward job",
+      "area": "Work",
+      "parts": [
+        {
+          "goal": "Get 2 references by April 30",
+          "done": true
+        },
+        {
+          "goal": "Finish the 12-week course by May 31",
+          "done": true
+        },
+        "Apply by July 31",
+        "Interview by September 30"
+      ]
+    }
+  ],
+  "trips": [
+    "Leicester, the family wedding, August 14",
+    "Portugal with my sister, September 4 to 11 (booked)"
+  ],
+  "dates": [
+    "Diwali, Friday October 29",
+    "Christmas, with bank holidays on December 27 and 28"
+  ],
+  "steps": [
+    {
+      "step": "Send the first two applications",
+      "by": "2027-07-15",
+      "area": "Work"
+    },
+    {
+      "step": "Enter a 10K in September",
+      "by": "2027-07-10",
+      "area": "Health"
+    }
+  ],
+  "numbers": [
+    {
+      "goal": "Put away this year",
+      "area": "Wealth",
+      "unit": "£",
+      "start": 0,
+      "target": 2400,
+      "by": "2027-12-31",
+      "months": {
+        "Jan": 200,
+        "Feb": 400,
+        "Mar": 600,
+        "Apr": 600,
+        "May": 900,
+        "Jun": 1300
+      }
+    },
+    {
+      "goal": "Cash in reach",
+      "area": "Wealth",
+      "unit": "weeks",
+      "start": 2,
+      "target": 8,
+      "by": "2027-12-31",
+      "months": {
+        "Mar": 3,
+        "Jun": 5
+      }
+    }
+  ],
+  "checkins": [
+    "2027-09-30",
+    "2027-12-20"
+  ]
+}

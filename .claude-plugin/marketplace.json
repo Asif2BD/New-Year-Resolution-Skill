@@ -1,0 +1,38 @@
+{
+  "name": "new-year-resolution-marketplace",
+  "owner": {
+    "name": "M Asif Rahman",
+    "url": "https://ar.bd"
+  },
+  "metadata": {
+    "description": "New Year Resolution: set your yearly goals and track them",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "new-year-resolution",
+      "source": "./",
+      "description": "An AI coach, built by M Asif Rahman, that helps you set your New Year resolution and yearly goals: a few short questions, one page in six areas of life, and a free tracker (doc, sheet, scorecard page or Trello board).",
+      "version": "1.2.0",
+      "author": {
+        "name": "M Asif Rahman",
+        "url": "https://ar.bd"
+      },
+      "homepage": "https://github.com/Asif2BD/New-Year-Resolution-Skill",
+      "repository": "https://github.com/Asif2BD/New-Year-Resolution-Skill",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "new-year-resolution",
+        "new-year-goals",
+        "yearly-goals",
+        "annual-goals",
+        "goal-setting",
+        "goal-tracker",
+        "trello",
+        "planner",
+        "productivity"
+      ]
+    }
+  ]
+}

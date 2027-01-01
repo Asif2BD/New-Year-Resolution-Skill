@@ -1,0 +1,75 @@
+BOARD My Goals (PRIVATE)
+  One card a year, six areas, four check-ins. Made with the New Year Resolution skill.
+
+== Yearly Goals
+  * Yearly Goals 2027
+      | This is the year I move to the children's ward and stop running on empty: a real holiday, my running shoes back on, and regular time with Mum.
+      | Tick a goal when it's done. Goals with a link have their own card.
+      Work:
+        [ ] Start a job in a children's ward by December 31 https://trello.example/c/000010
+      Health:
+        [ ] Run a 10K by September
+      Personal:
+        [ ] Finish my niece's quilt by December 25
+        [ ] Hold a 10-minute chat in Spanish by December 31
+      Travel:
+        [ ] Two trips: Portugal with my sister, and the Leicester wedding https://trello.example/c/000016
+      Wealth:
+        [ ] Put away £200 every payday, £2,400 by December 31
+        [ ] Have 1 month of costs in reach by December 31 (stretch: 2)
+      Relationship:
+        [ ] A day with Mum twice a month
+        [ ] Diwali and Christmas with Mum
+  * Children's ward job 2027  [Work]
+      | Part of Yearly Goals 2027. When every part is ticked, tick the line there.
+      Parts:
+        [ ] Get 2 references by April 30
+        [ ] Finish the 12-week course by May 31
+        [ ] Apply by July 31
+        [ ] Interview by September 30
+  * Travel 2027  [Travel; due 2027-04-30T08:00:00.000Z]
+      | Part of Yearly Goals 2027. When every part is ticked, tick the line there.
+      | Holidays:
+      | - Diwali, Friday October 29
+      | - Christmas, with bank holidays on December 27 and 28
+      Trips and events:
+        [ ] Leicester, my cousin's wedding, August 14
+        [ ] Portugal with my sister, September, book by April 30
+      Places to go:
+
+== Next Steps
+  * Go for one easy 20-minute run  [Health; due 2027-01-10T09:00:00.000Z]
+  * Set up the £200 standing order  [Wealth; due 2027-01-10T09:00:00.000Z]
+  * Check the course start date and book my place  [Work; due 2027-01-17T09:00:00.000Z]
+  * Ask my sister about September, and check my passport  [Travel; due 2027-01-24T09:00:00.000Z]
+  * Add up what one month costs me  [Wealth; due 2027-01-31T09:00:00.000Z]
+
+== Doing
+
+== Done
+
+== Check-ins
+  * Q1 check-in 2027  [due 2027-03-31T08:00:00.000Z]
+      Check-in:
+        [ ] Open the yearly card and tick what's done
+        [ ] Write today's number beside each goal that has one
+        [ ] Pick what to keep, change or park
+        [ ] Choose the next 3 to 5 steps
+  * Q2 check-in 2027  [due 2027-06-30T08:00:00.000Z]
+      Check-in:
+        [ ] Open the yearly card and tick what's done
+        [ ] Write today's number beside each goal that has one
+        [ ] Pick what to keep, change or park
+        [ ] Choose the next 3 to 5 steps
+  * Q3 check-in 2027  [due 2027-09-30T08:00:00.000Z]
+      Check-in:
+        [ ] Open the yearly card and tick what's done
+        [ ] Write today's number beside each goal that has one
+        [ ] Pick what to keep, change or park
+        [ ] Choose the next 3 to 5 steps
+  * Year review 2027  [due 2027-12-20T09:00:00.000Z]
+      Year review:
+        [ ] Tick what's done on the yearly card
+        [ ] Write down what worked and what didn't
+        [ ] Decide what rolls over, what shrinks and what goes
+        [ ] Set next year's goals

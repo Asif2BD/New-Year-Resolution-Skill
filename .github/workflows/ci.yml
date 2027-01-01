@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Metadata parses
+        run: for f in skill.json .claude-plugin/*.json examples/*.json tests/people/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+
+      - name: Checks without Word and Excel tools
+        run: python3 -m unittest discover -s tests
+
+      - name: Checks with Word and Excel tools
+        run: |
+          python3 -m pip install --quiet openpyxl==3.1.5 python-docx==1.2.0
+          python3 -m unittest discover -s tests
+
+      - name: The scorecard works in a page
+        run: |
+          mkdir "$RUNNER_TEMP/page" && cd "$RUNNER_TEMP/page"
+          npm install --silent --no-fund --no-audit jsdom@31.3.0
+          node "$GITHUB_WORKSPACE/tests/scorecard.test.mjs" "$GITHUB_WORKSPACE/examples/scorecard-2027.html"

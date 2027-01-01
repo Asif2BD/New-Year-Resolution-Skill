@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My goals</title>
+<meta name="claude:search" content="A personal scorecard for one year of goals in six areas of life. Tick goals, type in today's numbers, see progress on a wheel, and copy the progress as text for a check-in.">
+<style>
+:root { color-scheme:light dark; --bg:light-dark(#ffffff,#101a17); --ink:light-dark(#13201c,#edf3ef); --soft:light-dark(#55635d,#a3b3ab);
+  --line:light-dark(#dbe3de,#2b3a34); --bar:light-dark(#e6ece8,#24322d); --hero:light-dark(#12443a,#0c2d26);
+  --work:light-dark(#1f66c1,#76acf0); --health:light-dark(#1d8a55,#66c794); --personal:light-dark(#7a4cc0,#bb9df0);
+  --travel:light-dark(#c9601a,#f0a066); --wealth:light-dark(#96700a,#e0bd52); --relationship:light-dark(#c4384a,#f08d97); }
+:root[data-theme=light] { color-scheme:light; }
+:root[data-theme=dark] { color-scheme:dark; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x:clip; }
+.in { max-width:1120px; margin:0 auto; padding:0 20px; }
+header { background:var(--hero); color:#fff; padding:40px 0; }
+header .in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:32px; align-items:center; }
+h1 { font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.05; margin:0 0 16px; letter-spacing:-.02em; text-wrap:balance; }
+.why { font-size:1.2rem; line-height:1.45; max-width:50ch; margin:0 0 18px; }
+.sum { margin:0; color:#cfe3da; }
+.sum strong { color:#fff; }
+#wheel { width:100%; max-width:300px; justify-self:center; display:block; }
+#wheel text { font-family:inherit; }
+h2 { font-size:1.2rem; margin:0; line-height:1.2; }
+.soft { color:var(--soft); font-size:.95rem; }
+main.in { padding-top:32px; padding-bottom:56px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:32px 36px; }
+.area h2 { color:var(--c); }
+.head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:8px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+.count { color:var(--soft); font-size:.95rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+label.goal { display:flex; gap:12px; padding:8px 0; cursor:pointer; }
+label.goal input { width:20px; height:20px; margin:2px 0 0; flex:none; accent-color:var(--c, var(--work)); }
+label.goal.done span { color:var(--soft); text-decoration:line-through; }
+.parts { margin:0 0 6px 32px; font-size:.95rem; }
+.wide { margin-top:40px; }
+.wide section > h2 { padding-bottom:8px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+.num { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 16px; padding:12px 0; align-items:center; }
+.num .track { grid-column:1 / -1; height:14px; border-radius:4px; background:var(--bar); overflow:hidden; }
+.num .fill { height:100%; background:var(--c); }
+.num .soft { grid-column:1 / -1; }
+.num input { width:8.5em; min-height:44px; font:inherit; text-align:right; padding:6px 10px; border:1px solid var(--soft); border-radius:8px; background:var(--bg); color:var(--ink); }
+ul { margin:8px 0 0; padding-left:20px; }
+li { margin:6px 0; }
+button { font:inherit; font-weight:600; min-height:44px; padding:8px 18px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); cursor:pointer; }
+button.quiet { background:transparent; color:var(--ink); }
+:is(button, input):focus-visible { outline:3px solid var(--work); outline-offset:2px; }
+.bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:40px; }
+textarea { width:100%; height:180px; margin-top:12px; padding:10px; font:16px/1.45 ui-monospace, Menlo, Consolas, monospace; background:var(--bg); color:var(--ink); }
+[hidden] { display:none !important; }
+@media (max-width:720px) { header { padding:28px 0; } header .in { grid-template-columns:minmax(0,1fr); gap:20px; } #wheel { max-width:220px; justify-self:start; } }
+@media print { header { background:#fff; color:#000; padding:0; } .sum, .sum strong { color:#000; } #wheel text { fill:#000; } .bar { display:none; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div>
+    <h1 id="title"></h1>
+    <p class="why" id="why"></p>
+    <p class="sum" id="sum" aria-live="polite"></p>
+  </div>
+  <svg id="wheel" viewBox="-14 -14 328 328" role="img"></svg>
+</div></header>
+<main class="in">
+  <div class="grid" id="areas"></div>
+  <div class="wide"><section id="numbers" hidden><div class="head"><h2>Numbers</h2><span class="count">Type today's number</span></div></section></div>
+  <div class="grid wide">
+    <section id="steps" hidden><h2>First steps</h2></section>
+    <section id="travel" hidden><h2>Travel and dates to know</h2></section>
+    <section id="checkins" hidden><h2>Check-ins</h2></section>
+  </div>
+  <div class="bar">
+    <button id="copy">Copy my progress</button>
+    <button class="quiet" id="print">Print</button>
+    <span class="soft" id="note" role="status"></span>
+  </div>
+  <textarea id="out" hidden readonly aria-label="My progress as text"></textarea>
+</main>
+<script id="data" type="application/json">{"year": 2027, "resolution": "", "areas": {"Work": [], "Health": [], "Personal": [], "Travel": [], "Wealth": [], "Relationship": []}}</script>
+<script>
+(function () {
+  "use strict";
+  var AREAS = ["Work", "Health", "Personal", "Travel", "Wealth", "Relationship"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var data = JSON.parse(document.getElementById("data").textContent);
+  var KEY = "new-year-resolution-" + data.year + "-" + (data.made_on || "");
+  var saved = { ticks: {}, now: {} }, keeps = false;
+  try {
+    var old = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (old && old.ticks && old.now) saved = old;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    keeps = true;
+  } catch (e) { /* no storage here: the copy button still works */ }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function item(x) { return typeof x === "string" ? { goal: x } : x; }
+  function color(area) { return "var(--" + String(area || "work").toLowerCase() + ")"; }
+  function day(iso) { var p = String(iso).split("-"); return MONTHS[p[1] - 1] + " " + Number(p[2]); }
+  function when(iso) { var p = String(iso).split("-"); return new Date(p[0], p[1] - 1, p[2]); }
+  function show(n) { return Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+  // What someone changed here wins, until a newer page says something else about that same goal.
+  function recall(kind, id, page) { var s = saved[kind][id]; return s && s.page === page ? s.mine : page; }
+  function remember(kind, id, page, mine) { saved[kind][id] = { page: page, mine: mine }; keep(); }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { keeps = false; } }
+
+  var ticks = [], redraw = [], wheel = [];
+  function tick(raw, id, area) {
+    var g = item(raw), row = el("label", "goal"), box = el("input");
+    row.style.setProperty("--c", color(area));
+    box.type = "checkbox";
+    box.checked = recall("ticks", id, !!g.done);
+    function paint() { row.classList.toggle("done", box.checked); }
+    box.addEventListener("change", function () { remember("ticks", id, !!g.done, box.checked); paint(); update(); });
+    row.append(box, el("span", "", g.goal));
+    paint();
+    var entry = { text: g.goal, id: id, area: area, box: box };
+    ticks.push(entry);
+    return { row: row, entry: entry };
+  }
+
+  document.title = "My goals for " + data.year;
+  $("title").textContent = "My goals for " + data.year;
+  $("why").textContent = data.resolution || "";
+  $("why").hidden = !data.resolution;
+
+  var lists = data.lists || [], used = {};
+  AREAS.forEach(function (area) {
+    var goals = (data.areas && data.areas[area]) || [], box = el("section", "area"), head = el("div", "head"), count = el("span", "count");
+    box.style.setProperty("--c", color(area));
+    head.append(el("h2", "", area), count);
+    box.append(head);
+    var mine = [];
+    function behind(list) {
+      used[list.name] = true;
+      var parts = el("div", "parts");
+      (list.parts || []).forEach(function (p) { parts.append(tick(p, "part|" + list.name + "|" + item(p).goal, area).row); });
+      return parts;
+    }
+    goals.forEach(function (raw) {
+      var g = item(raw), t = tick(g, "goal|" + area + "|" + g.goal, area);
+      t.entry.main = true;
+      mine.push(t.entry);
+      box.append(t.row);
+      lists.forEach(function (l) { if (l.name === g.list && !used[l.name]) box.append(behind(l)); });
+    });
+    lists.forEach(function (l) {
+      if (l.area === area && !used[l.name]) { box.append(el("div", "soft", l.name)); box.append(behind(l)); }
+    });
+    if (!goals.length) box.append(el("p", "soft", "Nothing planned"));
+    wheel.push({ area: area, share: function () { return mine.length ? mine.filter(function (m) { return m.box.checked; }).length / mine.length : 0; } });
+    redraw.push(function () {
+      count.textContent = goals.length ? mine.filter(function (m) { return m.box.checked; }).length + " of " + goals.length : "";
+    });
+    $("areas").append(box);
+  });
+
+  function latest(n) {
+    var value = n.start;
+    MONTHS.forEach(function (m) { var v = (n.months || {})[m.slice(0, 3)]; if (v != null) value = v; });
+    return value;
+  }
+  (data.numbers || []).forEach(function (n) {
+    $("numbers").hidden = false;
+    var row = el("div", "num"), box = el("input"), track = el("div", "track"), fill = el("div", "fill"), words = el("div", "soft");
+    row.style.setProperty("--c", color(n.area));
+    box.type = "number"; box.step = "any"; box.inputMode = "decimal";
+    box.setAttribute("aria-label", "Today's number for " + n.goal);
+    var now = recall("now", n.goal, latest(n));
+    box.value = now == null ? "" : now;
+    function amount(v) { var u = n.unit || ""; return u.length === 1 && !/[a-z0-9%]/i.test(u) ? u + show(v) : show(v) + (u === "" || u === "%" ? "" : " ") + u; }
+    function paint() {
+      var has = box.value !== "", start = n.start == null ? 0 : n.start, span = n.target - start;
+      var part = has && span ? Math.max(0, Math.min(1, (Number(box.value) - start) / span)) : has && !span ? 1 : 0;
+      fill.style.width = Math.round(part * 100) + "%";
+      words.textContent = (n.start == null ? "Target " : "From " + show(n.start) + " to ") + amount(n.target) +
+        (n.by ? " by " + day(n.by) : "") + (has ? " · " + Math.round(part * 100) + "% of the way" : " · no number yet");
+    }
+    box.addEventListener("input", function () { remember("now", n.goal, latest(n), box.value === "" ? null : Number(box.value)); paint(); });
+    track.append(fill);
+    row.append(el("strong", "", n.goal), box, track, words);
+    paint();
+    $("numbers").append(row);
+  });
+
+  (data.steps || []).forEach(function (s) {
+    $("steps").hidden = false;
+    $("steps").append(tick({ goal: s.step + (s.by ? ", by " + day(s.by) : ""), done: s.done }, "step|" + s.step, s.area).row);
+  });
+  if ((data.trips || []).length || (data.dates || []).length) {
+    $("travel").hidden = false;
+    (data.trips || []).forEach(function (t) { $("travel").append(tick(t, "trip|" + item(t).goal, "Travel").row); });
+    var ul = el("ul");
+    (data.dates || []).forEach(function (d) { ul.append(el("li", "", d)); });
+    if (ul.children.length) $("travel").append(ul);
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var next = (data.checkins || []).filter(function (d) { return when(d) >= today; })[0];
+  if ((data.checkins || []).length) {
+    $("checkins").hidden = false;
+    var dates = el("ul");
+    data.checkins.forEach(function (d) { var li = el("li", "", day(d)); if (d === next) { li.style.fontWeight = 600; li.append(" (next)"); } dates.append(li); });
+    $("checkins").append(dates);
+  }
+
+  // Six wedges, one for each area. Each fills from the middle as its goals get done.
+  function wedge(i, inner, outer) {
+    function at(r, part) { var a = (i + part) * Math.PI / 3 - Math.PI / 2; return (150 + r * Math.cos(a)).toFixed(1) + " " + (150 + r * Math.sin(a)).toFixed(1); }
+    return "M" + at(inner, 0.02) + "L" + at(outer, 0.02) + "A" + outer + " " + outer + " 0 0 1 " + at(outer, 0.98) + "L" + at(inner, 0.98) + "A" + inner + " " + inner + " 0 0 0 " + at(inner, 0.02) + "Z";
+  }
+  var BRIGHT = ["#76acf0", "#66c794", "#bb9df0", "#f0a066", "#e0bd52", "#f08d97"], NS = "http://www.w3.org/2000/svg";
+  function draw(done, all) {
+    var svg = $("wheel");
+    svg.textContent = "";
+    function add(tag, attrs, text) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text != null) { n.textContent = text; n.setAttribute("text-anchor", "middle"); n.setAttribute("fill", "#fff"); } svg.append(n); }
+    wheel.forEach(function (w, i) {
+      var part = w.share(), a = (i + 0.5) * Math.PI / 3 - Math.PI / 2;
+      add("path", { d: wedge(i, 52, 124), fill: BRIGHT[i], "fill-opacity": 0.24 });
+      if (part) add("path", { d: wedge(i, 52, 52 + 72 * Math.sqrt(part)), fill: BRIGHT[i] });
+      add("text", { x: 150 + 138 * Math.cos(a), y: 150 + 138 * Math.sin(a), "font-size": 14, transform: "rotate(" + (i === 2 || i === 3 ? i * 60 + 210 : i * 60 + 30) + " " + (150 + 138 * Math.cos(a)) + " " + (150 + 138 * Math.sin(a)) + ")", "dominant-baseline": "middle" }, w.area);
+    });
+    add("text", { x: 150, y: 153, "font-size": 34, "font-weight": 700 }, done);
+    add("text", { x: 150, y: 174, "font-size": 14 }, "of " + all + " done");
+    svg.setAttribute("aria-label", wheel.map(function (w) { return w.area + " " + Math.round(w.share() * 100) + "% done"; }).join(", "));
+  }
+
+  function update() {
+    redraw.forEach(function (f) { f(); });
+    var main = ticks.filter(function (t) { return t.main; }), done = main.filter(function (t) { return t.box.checked; }).length;
+    $("sum").textContent = "";
+    $("sum").append(el("strong", "", done + " of " + main.length + " goals done"));
+    if (next) $("sum").append(" · Next check-in " + day(next));
+    draw(done, main.length);
+  }
+  update();
+  if (window.self !== window.top) $("print").hidden = true; // chat apps show the page in a frame that can't print
+  $("note").textContent = keeps ? "Your ticks stay in this browser only." : "Ticks aren't kept here. Copy your progress before you leave.";
+
+  function progress() {
+    var out = ["My goals for " + data.year + ", progress on " + MONTHS[today.getMonth()] + " " + today.getDate()], group = "";
+    ticks.forEach(function (t) {
+      var name = t.id.split("|")[0] === "step" ? "First steps" : t.id.split("|")[0] === "trip" ? "Trips" : t.area;
+      if (name !== group) { out.push("", name); group = name; }
+      out.push((t.id.indexOf("part|") === 0 ? "  " : "") + "[" + (t.box.checked ? "x" : " ") + "] " + t.text);
+    });
+    var inputs = $("numbers").querySelectorAll("input");
+    if (inputs.length) out.push("", "Numbers");
+    (data.numbers || []).forEach(function (n, i) {
+      out.push(n.goal + ": " + (inputs[i].value === "" ? "no number yet" : inputs[i].value) + " (start " + (n.start == null ? "unknown" : n.start) + ", target " + n.target + (n.by ? ", by " + day(n.by) : "") + ")");
+    });
+    return out.join("\n");
+  }
+  $("copy").addEventListener("click", function () {
+    var text = progress();
+    function byHand() { $("out").hidden = false; $("out").value = text; $("out").focus(); $("out").select(); $("note").textContent = "Select all and copy this text."; }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return byHand();
+    navigator.clipboard.writeText(text).then(function () { $("note").textContent = "Copied. Paste it into your chat and say \"goal check-in\"."; }, byHand);
+  });
+  $("print").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>
